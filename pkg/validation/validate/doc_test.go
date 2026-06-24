@@ -20,10 +20,10 @@ import (
 	"testing"
 
 	// Spec loading
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/validation/strfmt"   // OpenAPI format extensions
+	"github.com/luxas/kube-openapi/pkg/validation/validate" // This package
 	"github.com/stretchr/testify/require"
-	"k8s.io/kube-openapi/pkg/validation/spec"
-	"k8s.io/kube-openapi/pkg/validation/strfmt"   // OpenAPI format extensions
-	"k8s.io/kube-openapi/pkg/validation/validate" // This package
 )
 
 func ExampleAgainstSchema() {

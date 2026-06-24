@@ -21,7 +21,7 @@ import (
 	"strings"
 	"sync"
 
-	"k8s.io/kube-openapi/pkg/validation/errors"
+	"github.com/luxas/kube-openapi/pkg/validation/errors"
 )
 
 // Default is the default formats registry

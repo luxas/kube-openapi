@@ -19,8 +19,8 @@ package generators
 import (
 	"testing"
 
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 	"k8s.io/gengo/v2/types"
-	"k8s.io/kube-openapi/pkg/validation/spec"
 )
 
 func TestParseDeclarativeMarkerBody(t *testing.T) {

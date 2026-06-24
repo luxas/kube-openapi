@@ -31,7 +31,7 @@ import (
 const (
 	headerFilePath                  = "../../boilerplate/boilerplate.go.txt"
 	testdataDir                     = "./testdata"
-	testPkgRoot                     = "k8s.io/kube-openapi/test/integration/testdata"
+	testPkgRoot                     = "github.com/luxas/kube-openapi/test/integration/testdata"
 	outputPkg                       = testPkgRoot + "/pkg/generated"
 	generatedCodeFileName           = "openapi_generated.go"
 	generatedSchemaNameCodeFileName = "zz_generated_model_name.go"

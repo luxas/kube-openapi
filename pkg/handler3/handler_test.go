@@ -30,7 +30,7 @@ import (
 
 	"encoding/json"
 
-	"k8s.io/kube-openapi/pkg/spec3"
+	"github.com/luxas/kube-openapi/pkg/spec3"
 )
 
 var returnedOpenAPI = []byte(`{

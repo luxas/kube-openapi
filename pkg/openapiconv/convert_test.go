@@ -23,9 +23,9 @@ import (
 	"reflect"
 	"testing"
 
-	"k8s.io/kube-openapi/pkg/spec3"
-	"k8s.io/kube-openapi/pkg/util/jsontesting"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/spec3"
+	"github.com/luxas/kube-openapi/pkg/util/jsontesting"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 func TestConvert(t *testing.T) {

@@ -19,8 +19,8 @@ package builder
 import (
 	"sort"
 
-	"k8s.io/kube-openapi/pkg/common"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/common"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 type parameters []spec.Parameter

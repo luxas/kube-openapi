@@ -19,8 +19,8 @@ package spec
 import (
 	"testing"
 
+	jsontesting "github.com/luxas/kube-openapi/pkg/util/jsontesting"
 	"github.com/stretchr/testify/require"
-	jsontesting "k8s.io/kube-openapi/pkg/util/jsontesting"
 )
 
 func TestTagRoundtrip(t *testing.T) {

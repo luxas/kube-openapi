@@ -9,9 +9,9 @@ import (
 	"errors"
 	"io"
 
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonflags"
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonopts"
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonwire"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonflags"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonopts"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonwire"
 )
 
 // NOTE: The logic for decoding is complicated by the fact that reading from

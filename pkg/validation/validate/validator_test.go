@@ -19,8 +19,8 @@ import (
 	"reflect"
 	"testing"
 
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 	"github.com/stretchr/testify/assert"
-	"k8s.io/kube-openapi/pkg/validation/spec"
 )
 
 func TestNumberValidator_EdgeCases(t *testing.T) {

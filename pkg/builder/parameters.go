@@ -25,7 +25,7 @@ import (
 	"strconv"
 	"strings"
 
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 // deduplicateParameters finds parameters that are shared across multiple endpoints and replace them with

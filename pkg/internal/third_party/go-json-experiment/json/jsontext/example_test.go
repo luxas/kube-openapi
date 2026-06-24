@@ -11,8 +11,8 @@ import (
 	"log"
 	"strings"
 
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json"
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/jsontext"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/jsontext"
 )
 
 // This example demonstrates the use of the [Encoder] and [Decoder] to

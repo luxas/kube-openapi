@@ -17,10 +17,10 @@ package validate
 import (
 	"testing"
 
+	kubeopenapierrors "github.com/luxas/kube-openapi/pkg/validation/errors"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/validation/strfmt"
 	"github.com/stretchr/testify/assert"
-	kubeopenapierrors "k8s.io/kube-openapi/pkg/validation/errors"
-	"k8s.io/kube-openapi/pkg/validation/spec"
-	"k8s.io/kube-openapi/pkg/validation/strfmt"
 )
 
 func itemsFixture() map[string]interface{} {

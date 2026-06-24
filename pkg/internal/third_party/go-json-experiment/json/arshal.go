@@ -14,10 +14,10 @@ import (
 	"sync"
 	"time"
 
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal"
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonflags"
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonopts"
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/jsontext"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonflags"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonopts"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/jsontext"
 )
 
 // Reference encoding and time packages to assist pkgsite

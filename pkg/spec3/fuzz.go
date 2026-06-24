@@ -6,7 +6,7 @@ import (
 
 	"sigs.k8s.io/randfill"
 
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 // refChance is the chance that a particular component will use a $ref

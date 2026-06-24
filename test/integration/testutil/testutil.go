@@ -21,10 +21,10 @@ import (
 	"strings"
 
 	"github.com/emicklei/go-restful/v3"
-	"k8s.io/kube-openapi/pkg/common"
-	"k8s.io/kube-openapi/pkg/spec3"
-	"k8s.io/kube-openapi/pkg/util"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/common"
+	"github.com/luxas/kube-openapi/pkg/spec3"
+	"github.com/luxas/kube-openapi/pkg/util"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 // CreateOpenAPIBuilderConfig hard-codes some values in the API builder
@@ -126,7 +126,7 @@ type typeNamer struct {
 }
 
 func (t *typeNamer) OpenAPICanonicalTypeName() string {
-	return fmt.Sprintf("k8s.io/kube-openapi/test/integration/testdata/%s.%s", t.pkg, t.name)
+	return fmt.Sprintf("github.com/luxas/kube-openapi/test/integration/testdata/%s.%s", t.pkg, t.name)
 }
 
 func buildRouteForType(ws *restful.WebService, pkg, name string) []*restful.RouteBuilder {

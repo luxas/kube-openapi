@@ -21,7 +21,7 @@ import (
 	"path"
 	"strings"
 
-	"k8s.io/kube-openapi/pkg/util/proto"
+	"github.com/luxas/kube-openapi/pkg/util/proto"
 	"sigs.k8s.io/structured-merge-diff/v6/schema"
 )
 

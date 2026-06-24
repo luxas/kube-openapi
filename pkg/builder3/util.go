@@ -19,8 +19,8 @@ package builder3
 import (
 	"sort"
 
-	"k8s.io/kube-openapi/pkg/common"
-	"k8s.io/kube-openapi/pkg/spec3"
+	"github.com/luxas/kube-openapi/pkg/common"
+	"github.com/luxas/kube-openapi/pkg/spec3"
 )
 
 func mapKeyFromParam(param common.Parameter) interface{} {

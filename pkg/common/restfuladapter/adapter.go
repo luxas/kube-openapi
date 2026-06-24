@@ -2,7 +2,7 @@ package restfuladapter
 
 import (
 	"github.com/emicklei/go-restful/v3"
-	"k8s.io/kube-openapi/pkg/common"
+	"github.com/luxas/kube-openapi/pkg/common"
 )
 
 // AdaptWebServices adapts a slice of restful.WebService into the common interfaces.

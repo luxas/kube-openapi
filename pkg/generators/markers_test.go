@@ -20,9 +20,9 @@ import (
 
 	"github.com/stretchr/testify/require"
 
+	"github.com/luxas/kube-openapi/pkg/generators"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 	"k8s.io/gengo/v2/types"
-	"k8s.io/kube-openapi/pkg/generators"
-	"k8s.io/kube-openapi/pkg/validation/spec"
 	"k8s.io/utils/ptr"
 )
 

@@ -2,8 +2,9 @@ package restfuladapter
 
 import (
 	"encoding/json"
+
 	"github.com/emicklei/go-restful/v3"
-	"k8s.io/kube-openapi/pkg/common"
+	"github.com/luxas/kube-openapi/pkg/common"
 )
 
 var _ common.Parameter = &ParamAdapter{}

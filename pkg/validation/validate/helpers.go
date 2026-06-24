@@ -20,7 +20,7 @@ package validate
 import (
 	"reflect"
 
-	"k8s.io/kube-openapi/pkg/validation/errors"
+	"github.com/luxas/kube-openapi/pkg/validation/errors"
 )
 
 const (

@@ -19,7 +19,7 @@ OpenAPI definition by implementing a function named "OpenAPIDefinition" with
 the following signature:
 
 ```go
-	import openapi "k8s.io/kube-openapi/pkg/common"
+	import openapi "github.com/luxas/kube-openapi/pkg/common"
 
 	// ...
 

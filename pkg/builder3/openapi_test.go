@@ -26,10 +26,10 @@ import (
 	"github.com/emicklei/go-restful/v3"
 	"github.com/stretchr/testify/assert"
 
-	openapi "k8s.io/kube-openapi/pkg/common"
-	"k8s.io/kube-openapi/pkg/spec3"
-	"k8s.io/kube-openapi/pkg/util/jsontesting"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	openapi "github.com/luxas/kube-openapi/pkg/common"
+	"github.com/luxas/kube-openapi/pkg/spec3"
+	"github.com/luxas/kube-openapi/pkg/util/jsontesting"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 // setUp is a convenience function for setting up for (most) tests.
@@ -203,8 +203,8 @@ func getConfig(fullMethods bool) (*openapi.OpenAPIV3Config, *restful.Container) 
 		},
 		GetDefinitions: func(_ openapi.ReferenceCallback) map[string]openapi.OpenAPIDefinition {
 			return map[string]openapi.OpenAPIDefinition{
-				"k8s.io/kube-openapi/pkg/builder3.TestInput":  TestInput{}.OpenAPIDefinition(),
-				"k8s.io/kube-openapi/pkg/builder3.TestOutput": TestOutput{}.OpenAPIDefinition(),
+				"github.com/luxas/kube-openapi/pkg/builder3.TestInput":  TestInput{}.OpenAPIDefinition(),
+				"github.com/luxas/kube-openapi/pkg/builder3.TestOutput": TestOutput{}.OpenAPIDefinition(),
 			}
 		},
 		GetDefinitionName: func(name string) (string, spec.Extensions) {

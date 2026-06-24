@@ -18,9 +18,9 @@ import (
 	"math"
 	"testing"
 
+	"github.com/luxas/kube-openapi/pkg/validation/errors"
+	"github.com/luxas/kube-openapi/pkg/validation/strfmt"
 	"github.com/stretchr/testify/assert"
-	"k8s.io/kube-openapi/pkg/validation/errors"
-	"k8s.io/kube-openapi/pkg/validation/strfmt"
 )
 
 func TestValues_ValidateIntEnum(t *testing.T) {

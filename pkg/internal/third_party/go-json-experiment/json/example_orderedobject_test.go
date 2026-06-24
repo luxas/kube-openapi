@@ -9,8 +9,8 @@ import (
 	"log"
 	"reflect"
 
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json"
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/jsontext"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/jsontext"
 )
 
 // OrderedObject is an ordered sequence of name/value members in a JSON object.

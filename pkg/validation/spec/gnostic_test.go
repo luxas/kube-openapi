@@ -27,11 +27,11 @@ import (
 	"github.com/google/gnostic-models/compiler"
 	openapi_v2 "github.com/google/gnostic-models/openapiv2"
 	"github.com/google/go-cmp/cmp"
+	jsontesting "github.com/luxas/kube-openapi/pkg/util/jsontesting"
+	. "github.com/luxas/kube-openapi/pkg/validation/spec"
 	"github.com/stretchr/testify/require"
 	"go.yaml.in/yaml/v3"
 	"google.golang.org/protobuf/proto"
-	jsontesting "k8s.io/kube-openapi/pkg/util/jsontesting"
-	. "k8s.io/kube-openapi/pkg/validation/spec"
 	"sigs.k8s.io/randfill"
 )
 

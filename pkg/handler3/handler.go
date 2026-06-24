@@ -34,10 +34,10 @@ import (
 	"github.com/munnerz/goautoneg"
 	"google.golang.org/protobuf/proto"
 
+	"github.com/luxas/kube-openapi/pkg/cached"
+	"github.com/luxas/kube-openapi/pkg/common"
+	"github.com/luxas/kube-openapi/pkg/spec3"
 	"k8s.io/klog/v2"
-	"k8s.io/kube-openapi/pkg/cached"
-	"k8s.io/kube-openapi/pkg/common"
-	"k8s.io/kube-openapi/pkg/spec3"
 )
 
 const (

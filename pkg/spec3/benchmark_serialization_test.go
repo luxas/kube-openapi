@@ -9,9 +9,9 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
-	"k8s.io/kube-openapi/pkg/internal"
-	jsontesting "k8s.io/kube-openapi/pkg/util/jsontesting"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/internal"
+	jsontesting "github.com/luxas/kube-openapi/pkg/util/jsontesting"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 	"sigs.k8s.io/randfill"
 )
 

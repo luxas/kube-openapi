@@ -23,9 +23,9 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/stretchr/testify/require"
 
-	"k8s.io/kube-openapi/pkg/spec3"
-	jsontesting "k8s.io/kube-openapi/pkg/util/jsontesting"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/spec3"
+	jsontesting "github.com/luxas/kube-openapi/pkg/util/jsontesting"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 func TestSecuritySchemeRoundTrip(t *testing.T) {

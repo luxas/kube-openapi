@@ -15,7 +15,7 @@
 package validate
 
 import (
-	"k8s.io/kube-openapi/pkg/validation/errors"
+	"github.com/luxas/kube-openapi/pkg/validation/errors"
 )
 
 // Error messages related to schema validation and returned as results.

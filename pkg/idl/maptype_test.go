@@ -17,7 +17,7 @@ limitations under the License.
 package idl_test
 
 import (
-	_ "k8s.io/kube-openapi/pkg/idl"
+	_ "github.com/luxas/kube-openapi/pkg/idl"
 )
 
 // This example shows how to use the mapType atomic attribute to

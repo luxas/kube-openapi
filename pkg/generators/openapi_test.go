@@ -1233,7 +1233,7 @@ func TestCustomDef(t *testing.T) {
 	inputFile := `
 		package foo
 
-		import openapi "k8s.io/kube-openapi/pkg/common"
+		import openapi "github.com/luxas/kube-openapi/pkg/common"
 
 		type Blah struct {
 		}
@@ -1259,7 +1259,7 @@ func TestCustomDef(t *testing.T) {
 				"foo.go": inputFile,
 			},
 		}, {
-			Name: "k8s.io/kube-openapi/pkg/common",
+			Name: "github.com/luxas/kube-openapi/pkg/common",
 			Files: map[string]interface{}{
 				"common.go": commonFile,
 			},
@@ -1283,7 +1283,7 @@ func TestCustomDefV3(t *testing.T) {
 	inputFile := `
 		package foo
 
-		import openapi "k8s.io/kube-openapi/pkg/common"
+		import openapi "github.com/luxas/kube-openapi/pkg/common"
 
 		type Blah struct {
 		}
@@ -1309,7 +1309,7 @@ func TestCustomDefV3(t *testing.T) {
 				"foo.go": inputFile,
 			},
 		}, {
-			Name: "k8s.io/kube-openapi/pkg/common",
+			Name: "github.com/luxas/kube-openapi/pkg/common",
 			Files: map[string]interface{}{
 				"common.go": commonFile,
 			},
@@ -1333,7 +1333,7 @@ func TestCustomDefV2AndV3(t *testing.T) {
 	inputFile := `
 		package foo
 
-		import openapi "k8s.io/kube-openapi/pkg/common"
+		import openapi "github.com/luxas/kube-openapi/pkg/common"
 
 		type Blah struct {
 		}
@@ -1370,7 +1370,7 @@ func TestCustomDefV2AndV3(t *testing.T) {
 				"foo.go": inputFile,
 			},
 		}, {
-			Name: "k8s.io/kube-openapi/pkg/common",
+			Name: "github.com/luxas/kube-openapi/pkg/common",
 			Files: map[string]interface{}{
 				"common.go": commonFile,
 			},
@@ -1438,7 +1438,7 @@ func TestCustomDefsV3(t *testing.T) {
 	inputFile := `
 		package foo
 
-		import openapi "k8s.io/kube-openapi/pkg/common"
+		import openapi "github.com/luxas/kube-openapi/pkg/common"
 
 		// Blah is a custom type
 		type Blah struct {
@@ -1468,7 +1468,7 @@ func TestCustomDefsV3(t *testing.T) {
 				"foo.go": inputFile,
 			},
 		}, {
-			Name: "k8s.io/kube-openapi/pkg/common",
+			Name: "github.com/luxas/kube-openapi/pkg/common",
 			Files: map[string]interface{}{
 				"common.go": commonFile,
 			},
@@ -2244,8 +2244,8 @@ func TestSymbolReference(t *testing.T) {
 		expImports := []string{
 			`foo "example.com/base/foo"`,
 			`v1 "k8s.io/api/v1"`,
-			`common "k8s.io/kube-openapi/pkg/common"`,
-			`spec "k8s.io/kube-openapi/pkg/validation/spec"`,
+			`common "github.com/luxas/kube-openapi/pkg/common"`,
+			`spec "github.com/luxas/kube-openapi/pkg/validation/spec"`,
 		}
 		if !cmp.Equal(imports, expImports) {
 			t.Errorf("wrong imports:\n%s", cmp.Diff(expImports, imports))
@@ -2384,8 +2384,8 @@ func TestMustEnforceDefaultStruct(t *testing.T) {
 		}
 		expImports := []string{
 			`foo "example.com/base/foo"`,
-			`common "k8s.io/kube-openapi/pkg/common"`,
-			`spec "k8s.io/kube-openapi/pkg/validation/spec"`,
+			`common "github.com/luxas/kube-openapi/pkg/common"`,
+			`spec "github.com/luxas/kube-openapi/pkg/validation/spec"`,
 		}
 		if !cmp.Equal(imports, expImports) {
 			t.Errorf("wrong imports:\n%s", cmp.Diff(expImports, imports))
@@ -2490,8 +2490,8 @@ func TestMarkerComments(t *testing.T) {
 		}
 		expImports := []string{
 			`foo "example.com/base/foo"`,
-			`common "k8s.io/kube-openapi/pkg/common"`,
-			`spec "k8s.io/kube-openapi/pkg/validation/spec"`,
+			`common "github.com/luxas/kube-openapi/pkg/common"`,
+			`spec "github.com/luxas/kube-openapi/pkg/validation/spec"`,
 			`ptr "k8s.io/utils/ptr"`,
 		}
 		if !cmp.Equal(imports, expImports) {
@@ -2613,8 +2613,8 @@ func TestCELMarkerComments(t *testing.T) {
 		}
 		expImports := []string{
 			`foo "example.com/base/foo"`,
-			`common "k8s.io/kube-openapi/pkg/common"`,
-			`spec "k8s.io/kube-openapi/pkg/validation/spec"`,
+			`common "github.com/luxas/kube-openapi/pkg/common"`,
+			`spec "github.com/luxas/kube-openapi/pkg/validation/spec"`,
 		}
 		if !cmp.Equal(imports, expImports) {
 			t.Errorf("wrong imports:\n%s", cmp.Diff(expImports, imports))
@@ -2698,8 +2698,8 @@ func TestMultilineCELMarkerComments(t *testing.T) {
 		}
 		expImports := []string{
 			`foo "example.com/base/foo"`,
-			`common "k8s.io/kube-openapi/pkg/common"`,
-			`spec "k8s.io/kube-openapi/pkg/validation/spec"`,
+			`common "github.com/luxas/kube-openapi/pkg/common"`,
+			`spec "github.com/luxas/kube-openapi/pkg/validation/spec"`,
 		}
 		if !cmp.Equal(imports, expImports) {
 			t.Errorf("wrong imports:\n%s", cmp.Diff(expImports, imports))
@@ -2784,8 +2784,8 @@ func TestRequired(t *testing.T) {
 		}
 		expImports := []string{
 			`foo "example.com/base/foo"`,
-			`common "k8s.io/kube-openapi/pkg/common"`,
-			`spec "k8s.io/kube-openapi/pkg/validation/spec"`,
+			`common "github.com/luxas/kube-openapi/pkg/common"`,
+			`spec "github.com/luxas/kube-openapi/pkg/validation/spec"`,
 		}
 		if !cmp.Equal(imports, expImports) {
 			t.Errorf("wrong imports:\n%s", cmp.Diff(expImports, imports))
@@ -2888,7 +2888,7 @@ func TestMarkerCommentsCustomDefsV3(t *testing.T) {
 	inputFile := `
 		package foo
 
-		import openapi "k8s.io/kube-openapi/pkg/common"
+		import openapi "github.com/luxas/kube-openapi/pkg/common"
 
 		// +k8s:validation:maxProperties=10
 		type Blah struct {
@@ -2919,7 +2919,7 @@ func TestMarkerCommentsCustomDefsV3(t *testing.T) {
 				"foo.go": inputFile,
 			},
 		}, {
-			Name: "k8s.io/kube-openapi/pkg/common",
+			Name: "github.com/luxas/kube-openapi/pkg/common",
 			Files: map[string]interface{}{
 				"common.go": commonFile,
 			},
@@ -3038,8 +3038,8 @@ func TestNestedMarkers(t *testing.T) {
 		}
 		expImports := []string{
 			`foo "example.com/base/foo"`,
-			`common "k8s.io/kube-openapi/pkg/common"`,
-			`spec "k8s.io/kube-openapi/pkg/validation/spec"`,
+			`common "github.com/luxas/kube-openapi/pkg/common"`,
+			`spec "github.com/luxas/kube-openapi/pkg/validation/spec"`,
 			`ptr "k8s.io/utils/ptr"`,
 		}
 		if !cmp.Equal(imports, expImports) {

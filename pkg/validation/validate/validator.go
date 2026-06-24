@@ -17,8 +17,8 @@ package validate
 import (
 	"reflect"
 
-	"k8s.io/kube-openapi/pkg/validation/errors"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/validation/errors"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 // ValueValidator validates the values it applies to.

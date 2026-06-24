@@ -31,12 +31,12 @@ import (
 	"github.com/munnerz/goautoneg"
 	"google.golang.org/protobuf/proto"
 
+	"github.com/luxas/kube-openapi/pkg/builder"
+	"github.com/luxas/kube-openapi/pkg/cached"
+	"github.com/luxas/kube-openapi/pkg/common"
+	"github.com/luxas/kube-openapi/pkg/common/restfuladapter"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 	klog "k8s.io/klog/v2"
-	"k8s.io/kube-openapi/pkg/builder"
-	"k8s.io/kube-openapi/pkg/cached"
-	"k8s.io/kube-openapi/pkg/common"
-	"k8s.io/kube-openapi/pkg/common/restfuladapter"
-	"k8s.io/kube-openapi/pkg/validation/spec"
 )
 
 const (

@@ -22,9 +22,9 @@ import (
 	"os"
 
 	"github.com/getkin/kin-openapi/openapi3"
-	builderv3 "k8s.io/kube-openapi/pkg/builder3"
-	"k8s.io/kube-openapi/test/integration/pkg/generated"
-	"k8s.io/kube-openapi/test/integration/testutil"
+	builderv3 "github.com/luxas/kube-openapi/pkg/builder3"
+	"github.com/luxas/kube-openapi/test/integration/pkg/generated"
+	"github.com/luxas/kube-openapi/test/integration/testutil"
 )
 
 // TODO: Change this to output the generated swagger to stdout.

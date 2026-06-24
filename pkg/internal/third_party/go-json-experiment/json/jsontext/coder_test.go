@@ -15,8 +15,8 @@ import (
 	"strings"
 	"testing"
 
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsontest"
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonwire"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsontest"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonwire"
 )
 
 func E(err error) *SyntacticError {

@@ -27,9 +27,9 @@ import (
 	"testing"
 	"time"
 
-	"k8s.io/kube-openapi/pkg/util/jsontesting"
-	"k8s.io/kube-openapi/pkg/util/sets"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/util/jsontesting"
+	"github.com/luxas/kube-openapi/pkg/util/sets"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 	"sigs.k8s.io/randfill"
 )
 

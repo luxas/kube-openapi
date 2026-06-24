@@ -27,12 +27,12 @@ import (
 	"sort"
 	"strings"
 
+	openapi "github.com/luxas/kube-openapi/pkg/common"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 	"k8s.io/gengo/v2"
 	"k8s.io/gengo/v2/generator"
 	"k8s.io/gengo/v2/namer"
 	"k8s.io/gengo/v2/types"
-	openapi "k8s.io/kube-openapi/pkg/common"
-	"k8s.io/kube-openapi/pkg/validation/spec"
 
 	"k8s.io/klog/v2"
 )
@@ -131,8 +131,8 @@ func apiTypeFilterFunc(c *generator.Context, t *types.Type) bool {
 }
 
 const (
-	specPackagePath          = "k8s.io/kube-openapi/pkg/validation/spec"
-	openAPICommonPackagePath = "k8s.io/kube-openapi/pkg/common"
+	specPackagePath          = "github.com/luxas/kube-openapi/pkg/validation/spec"
+	openAPICommonPackagePath = "github.com/luxas/kube-openapi/pkg/common"
 )
 
 // openApiGen produces a file with auto-generated OpenAPI functions.

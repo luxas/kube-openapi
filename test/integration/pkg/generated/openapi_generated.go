@@ -22,51 +22,51 @@ limitations under the License.
 package generated
 
 import (
-	common "k8s.io/kube-openapi/pkg/common"
-	spec "k8s.io/kube-openapi/pkg/validation/spec"
-	custom "k8s.io/kube-openapi/test/integration/testdata/custom"
-	defaults "k8s.io/kube-openapi/test/integration/testdata/defaults"
-	enumtype "k8s.io/kube-openapi/test/integration/testdata/enumtype"
-	valuevalidation "k8s.io/kube-openapi/test/integration/testdata/valuevalidation"
+	common "github.com/luxas/kube-openapi/pkg/common"
+	spec "github.com/luxas/kube-openapi/pkg/validation/spec"
+	custom "github.com/luxas/kube-openapi/test/integration/testdata/custom"
+	defaults "github.com/luxas/kube-openapi/test/integration/testdata/defaults"
+	enumtype "github.com/luxas/kube-openapi/test/integration/testdata/enumtype"
+	valuevalidation "github.com/luxas/kube-openapi/test/integration/testdata/valuevalidation"
 	ptr "k8s.io/utils/ptr"
 )
 
 func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenAPIDefinition {
 	return map[string]common.OpenAPIDefinition{
-		"k8s.io/kube-openapi/test/integration/testdata/custom.Bac":                          common.EmbedOpenAPIDefinitionIntoV2Extension(custom.Bac{}.OpenAPIV3Definition(), custom.Bac{}.OpenAPIDefinition()),
-		"k8s.io/kube-openapi/test/integration/testdata/custom.Bah":                          schema_test_integration_testdata_custom_Bah(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/custom.Bak":                          custom.Bak{}.OpenAPIDefinition(),
-		"k8s.io/kube-openapi/test/integration/testdata/custom.Bal":                          custom.Bal{}.OpenAPIV3Definition(),
-		"k8s.io/kube-openapi/test/integration/testdata/custom.FooV3OneOf":                   schema_test_integration_testdata_custom_FooV3OneOf(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/defaults.Defaulted":                  schema_test_integration_testdata_defaults_Defaulted(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/defaults.SubStruct":                  schema_test_integration_testdata_defaults_SubStruct(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/dummytype.Bar":                       schema_test_integration_testdata_dummytype_Bar(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/dummytype.Baz":                       schema_test_integration_testdata_dummytype_Baz(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/dummytype.Foo":                       schema_test_integration_testdata_dummytype_Foo(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/dummytype.StatusError":               schema_test_integration_testdata_dummytype_StatusError(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/dummytype.Waldo":                     schema_test_integration_testdata_dummytype_Waldo(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/enumtype.FruitsBasket":               schema_test_integration_testdata_enumtype_FruitsBasket(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/listtype.AtomicList":                 schema_test_integration_testdata_listtype_AtomicList(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/listtype.Item":                       schema_test_integration_testdata_listtype_Item(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/listtype.MapList":                    schema_test_integration_testdata_listtype_MapList(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/listtype.SetList":                    schema_test_integration_testdata_listtype_SetList(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/listtype.UntypedList":                schema_test_integration_testdata_listtype_UntypedList(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/maptype.AtomicMap":                   schema_test_integration_testdata_maptype_AtomicMap(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/maptype.GranularMap":                 schema_test_integration_testdata_maptype_GranularMap(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/structtype.AtomicStruct":             schema_test_integration_testdata_structtype_AtomicStruct(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/structtype.ContainedStruct":          schema_test_integration_testdata_structtype_ContainedStruct(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/structtype.DeclaredAtomicStruct":     schema_test_integration_testdata_structtype_DeclaredAtomicStruct(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/structtype.FieldLevelOverrideStruct": schema_test_integration_testdata_structtype_FieldLevelOverrideStruct(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/structtype.GranularStruct":           schema_test_integration_testdata_structtype_GranularStruct(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/uniontype.InlinedUnion":              schema_test_integration_testdata_uniontype_InlinedUnion(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/uniontype.TopLevelUnion":             schema_test_integration_testdata_uniontype_TopLevelUnion(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/uniontype.Union":                     schema_test_integration_testdata_uniontype_Union(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/uniontype.Union2":                    schema_test_integration_testdata_uniontype_Union2(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/valuevalidation.Foo":                 schema_test_integration_testdata_valuevalidation_Foo(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/valuevalidation.Foo2":                schema_test_integration_testdata_valuevalidation_Foo2(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/valuevalidation.Foo3":                schema_test_integration_testdata_valuevalidation_Foo3(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/valuevalidation.Foo4":                valuevalidation.Foo4{}.OpenAPIDefinition(),
-		"k8s.io/kube-openapi/test/integration/testdata/valuevalidation.Foo5":                schema_test_integration_testdata_valuevalidation_Foo5(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/custom.Bac":                          common.EmbedOpenAPIDefinitionIntoV2Extension(custom.Bac{}.OpenAPIV3Definition(), custom.Bac{}.OpenAPIDefinition()),
+		"github.com/luxas/kube-openapi/test/integration/testdata/custom.Bah":                          schema_test_integration_testdata_custom_Bah(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/custom.Bak":                          custom.Bak{}.OpenAPIDefinition(),
+		"github.com/luxas/kube-openapi/test/integration/testdata/custom.Bal":                          custom.Bal{}.OpenAPIV3Definition(),
+		"github.com/luxas/kube-openapi/test/integration/testdata/custom.FooV3OneOf":                   schema_test_integration_testdata_custom_FooV3OneOf(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/defaults.Defaulted":                  schema_test_integration_testdata_defaults_Defaulted(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/defaults.SubStruct":                  schema_test_integration_testdata_defaults_SubStruct(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/dummytype.Bar":                       schema_test_integration_testdata_dummytype_Bar(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/dummytype.Baz":                       schema_test_integration_testdata_dummytype_Baz(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/dummytype.Foo":                       schema_test_integration_testdata_dummytype_Foo(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/dummytype.StatusError":               schema_test_integration_testdata_dummytype_StatusError(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/dummytype.Waldo":                     schema_test_integration_testdata_dummytype_Waldo(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/enumtype.FruitsBasket":               schema_test_integration_testdata_enumtype_FruitsBasket(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/listtype.AtomicList":                 schema_test_integration_testdata_listtype_AtomicList(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/listtype.Item":                       schema_test_integration_testdata_listtype_Item(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/listtype.MapList":                    schema_test_integration_testdata_listtype_MapList(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/listtype.SetList":                    schema_test_integration_testdata_listtype_SetList(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/listtype.UntypedList":                schema_test_integration_testdata_listtype_UntypedList(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/maptype.AtomicMap":                   schema_test_integration_testdata_maptype_AtomicMap(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/maptype.GranularMap":                 schema_test_integration_testdata_maptype_GranularMap(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/structtype.AtomicStruct":             schema_test_integration_testdata_structtype_AtomicStruct(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/structtype.ContainedStruct":          schema_test_integration_testdata_structtype_ContainedStruct(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/structtype.DeclaredAtomicStruct":     schema_test_integration_testdata_structtype_DeclaredAtomicStruct(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/structtype.FieldLevelOverrideStruct": schema_test_integration_testdata_structtype_FieldLevelOverrideStruct(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/structtype.GranularStruct":           schema_test_integration_testdata_structtype_GranularStruct(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/uniontype.InlinedUnion":              schema_test_integration_testdata_uniontype_InlinedUnion(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/uniontype.TopLevelUnion":             schema_test_integration_testdata_uniontype_TopLevelUnion(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/uniontype.Union":                     schema_test_integration_testdata_uniontype_Union(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/uniontype.Union2":                    schema_test_integration_testdata_uniontype_Union2(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/valuevalidation.Foo":                 schema_test_integration_testdata_valuevalidation_Foo(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/valuevalidation.Foo2":                schema_test_integration_testdata_valuevalidation_Foo2(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/valuevalidation.Foo3":                schema_test_integration_testdata_valuevalidation_Foo3(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/valuevalidation.Foo4":                valuevalidation.Foo4{}.OpenAPIDefinition(),
+		"github.com/luxas/kube-openapi/test/integration/testdata/valuevalidation.Foo5":                schema_test_integration_testdata_valuevalidation_Foo5(ref),
 	}
 }
 
@@ -138,13 +138,13 @@ func schema_test_integration_testdata_defaults_Defaulted(ref common.ReferenceCal
 					"Sub": {
 						SchemaProps: spec.SchemaProps{
 							Default: map[string]interface{}{"I": 5, "S": "foo"},
-							Ref:     ref("k8s.io/kube-openapi/test/integration/testdata/defaults.SubStruct"),
+							Ref:     ref("github.com/luxas/kube-openapi/test/integration/testdata/defaults.SubStruct"),
 						},
 					},
 					"OtherSub": {
 						SchemaProps: spec.SchemaProps{
 							Default: map[string]interface{}{},
-							Ref:     ref("k8s.io/kube-openapi/test/integration/testdata/defaults.SubStruct"),
+							Ref:     ref("github.com/luxas/kube-openapi/test/integration/testdata/defaults.SubStruct"),
 						},
 					},
 					"Map": {
@@ -202,7 +202,7 @@ func schema_test_integration_testdata_defaults_Defaulted(ref common.ReferenceCal
 			},
 		},
 		Dependencies: []string{
-			"k8s.io/kube-openapi/test/integration/testdata/defaults.SubStruct"},
+			"github.com/luxas/kube-openapi/test/integration/testdata/defaults.SubStruct"},
 	}
 }
 
@@ -496,7 +496,7 @@ func schema_test_integration_testdata_listtype_MapList(ref common.ReferenceCallb
 							Items: &spec.SchemaOrArray{
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
-										Ref: ref("k8s.io/kube-openapi/test/integration/testdata/listtype.Item"),
+										Ref: ref("github.com/luxas/kube-openapi/test/integration/testdata/listtype.Item"),
 									},
 								},
 							},
@@ -507,7 +507,7 @@ func schema_test_integration_testdata_listtype_MapList(ref common.ReferenceCallb
 			},
 		},
 		Dependencies: []string{
-			"k8s.io/kube-openapi/test/integration/testdata/listtype.Item"},
+			"github.com/luxas/kube-openapi/test/integration/testdata/listtype.Item"},
 	}
 }
 
@@ -646,7 +646,7 @@ func schema_test_integration_testdata_structtype_AtomicStruct(ref common.Referen
 						},
 						SchemaProps: spec.SchemaProps{
 							Default: map[string]interface{}{},
-							Ref:     ref("k8s.io/kube-openapi/test/integration/testdata/structtype.ContainedStruct"),
+							Ref:     ref("github.com/luxas/kube-openapi/test/integration/testdata/structtype.ContainedStruct"),
 						},
 					},
 					"OtherField": {
@@ -661,7 +661,7 @@ func schema_test_integration_testdata_structtype_AtomicStruct(ref common.Referen
 			},
 		},
 		Dependencies: []string{
-			"k8s.io/kube-openapi/test/integration/testdata/structtype.ContainedStruct"},
+			"github.com/luxas/kube-openapi/test/integration/testdata/structtype.ContainedStruct"},
 	}
 }
 
@@ -714,7 +714,7 @@ func schema_test_integration_testdata_structtype_FieldLevelOverrideStruct(ref co
 						},
 						SchemaProps: spec.SchemaProps{
 							Default: map[string]interface{}{},
-							Ref:     ref("k8s.io/kube-openapi/test/integration/testdata/structtype.DeclaredAtomicStruct"),
+							Ref:     ref("github.com/luxas/kube-openapi/test/integration/testdata/structtype.DeclaredAtomicStruct"),
 						},
 					},
 					"OtherField": {
@@ -729,7 +729,7 @@ func schema_test_integration_testdata_structtype_FieldLevelOverrideStruct(ref co
 			},
 		},
 		Dependencies: []string{
-			"k8s.io/kube-openapi/test/integration/testdata/structtype.DeclaredAtomicStruct"},
+			"github.com/luxas/kube-openapi/test/integration/testdata/structtype.DeclaredAtomicStruct"},
 	}
 }
 
@@ -747,7 +747,7 @@ func schema_test_integration_testdata_structtype_GranularStruct(ref common.Refer
 						},
 						SchemaProps: spec.SchemaProps{
 							Default: map[string]interface{}{},
-							Ref:     ref("k8s.io/kube-openapi/test/integration/testdata/structtype.ContainedStruct"),
+							Ref:     ref("github.com/luxas/kube-openapi/test/integration/testdata/structtype.ContainedStruct"),
 						},
 					},
 					"OtherField": {
@@ -762,7 +762,7 @@ func schema_test_integration_testdata_structtype_GranularStruct(ref common.Refer
 			},
 		},
 		Dependencies: []string{
-			"k8s.io/kube-openapi/test/integration/testdata/structtype.ContainedStruct"},
+			"github.com/luxas/kube-openapi/test/integration/testdata/structtype.ContainedStruct"},
 	}
 }
 

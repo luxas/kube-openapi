@@ -18,9 +18,9 @@ import (
 	"encoding/json"
 	"testing"
 
+	jsontesting "github.com/luxas/kube-openapi/pkg/util/jsontesting"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	jsontesting "k8s.io/kube-openapi/pkg/util/jsontesting"
 )
 
 var paths = Paths{

@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"reflect"
 
-	"k8s.io/kube-openapi/pkg/validation/spec"
-	"k8s.io/kube-openapi/pkg/validation/strfmt"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/validation/strfmt"
 )
 
 type schemaPropsValidator struct {

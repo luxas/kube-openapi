@@ -17,7 +17,7 @@ limitations under the License.
 package schemamutation
 
 import (
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 // Walker runs callback functions on all references of an OpenAPI spec,

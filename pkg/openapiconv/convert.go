@@ -19,10 +19,10 @@ package openapiconv
 import (
 	"strings"
 
+	builderutil "github.com/luxas/kube-openapi/pkg/builder3/util"
+	"github.com/luxas/kube-openapi/pkg/spec3"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 	klog "k8s.io/klog/v2"
-	builderutil "k8s.io/kube-openapi/pkg/builder3/util"
-	"k8s.io/kube-openapi/pkg/spec3"
-	"k8s.io/kube-openapi/pkg/validation/spec"
 )
 
 var OpenAPIV2DefPrefix = "#/definitions/"

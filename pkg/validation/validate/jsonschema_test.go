@@ -23,10 +23,10 @@ import (
 	"testing"
 
 	"github.com/go-openapi/swag"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/validation/strfmt"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"k8s.io/kube-openapi/pkg/validation/spec"
-	"k8s.io/kube-openapi/pkg/validation/strfmt"
 )
 
 // Data structure for jsonschema-suite fixtures

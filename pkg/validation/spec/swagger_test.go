@@ -23,10 +23,10 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/luxas/kube-openapi/pkg/internal"
+	jsontesting "github.com/luxas/kube-openapi/pkg/util/jsontesting"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"k8s.io/kube-openapi/pkg/internal"
-	jsontesting "k8s.io/kube-openapi/pkg/util/jsontesting"
 	"sigs.k8s.io/randfill"
 )
 

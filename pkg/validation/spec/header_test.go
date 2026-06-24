@@ -20,9 +20,9 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	jsontesting "github.com/luxas/kube-openapi/pkg/util/jsontesting"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	jsontesting "k8s.io/kube-openapi/pkg/util/jsontesting"
 )
 
 func float64Ptr(f float64) *float64 {

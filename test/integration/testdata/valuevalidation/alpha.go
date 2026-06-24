@@ -1,8 +1,8 @@
 package valuevalidation
 
 import (
-	"k8s.io/kube-openapi/pkg/common"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/common"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 // Dummy type to test the openapi-gen API rule checker.

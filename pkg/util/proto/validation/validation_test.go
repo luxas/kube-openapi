@@ -24,9 +24,9 @@ import (
 
 	"sigs.k8s.io/yaml"
 
-	"k8s.io/kube-openapi/pkg/util/proto"
-	prototesting "k8s.io/kube-openapi/pkg/util/proto/testing"
-	"k8s.io/kube-openapi/pkg/util/proto/validation"
+	"github.com/luxas/kube-openapi/pkg/util/proto"
+	prototesting "github.com/luxas/kube-openapi/pkg/util/proto/testing"
+	"github.com/luxas/kube-openapi/pkg/util/proto/validation"
 )
 
 var fakeSchema = prototesting.Fake{Path: filepath.Join("..", "testdata", "swagger.json")}

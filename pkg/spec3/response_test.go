@@ -22,11 +22,11 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	jsonv2 "github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json"
+	"github.com/luxas/kube-openapi/pkg/spec3"
+	jsontesting "github.com/luxas/kube-openapi/pkg/util/jsontesting"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 	"github.com/stretchr/testify/require"
-	jsonv2 "k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json"
-	"k8s.io/kube-openapi/pkg/spec3"
-	jsontesting "k8s.io/kube-openapi/pkg/util/jsontesting"
-	"k8s.io/kube-openapi/pkg/validation/spec"
 )
 
 func TestResponsesRoundTrip(t *testing.T) {

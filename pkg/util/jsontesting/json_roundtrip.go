@@ -25,7 +25,7 @@ import (
 
 	kjson "sigs.k8s.io/json"
 
-	"k8s.io/kube-openapi/pkg/internal"
+	"github.com/luxas/kube-openapi/pkg/internal"
 
 	"github.com/go-openapi/jsonreference"
 	"github.com/google/go-cmp/cmp"

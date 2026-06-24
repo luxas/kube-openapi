@@ -21,9 +21,9 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/luxas/kube-openapi/pkg/util/sets"
 	"k8s.io/gengo/v2"
 	"k8s.io/gengo/v2/types"
-	"k8s.io/kube-openapi/pkg/util/sets"
 )
 
 const extensionPrefix = "x-kubernetes-"

@@ -18,11 +18,11 @@ type Defaulted struct {
 
 	// +default=ref(ConstantValue)
 	LocalSymbolReference string `json:"localSymbolReference,omitempty"`
-	// +default=ref(k8s.io/kube-openapi/test/integration/testdata/defaults.ConstantValue)
+	// +default=ref(github.com/luxas/kube-openapi/test/integration/testdata/defaults.ConstantValue)
 	FullyQualifiedSymbolReference string `json:"fullyQualifiedSymbolReference,omitempty"`
-	// +default=ref(k8s.io/kube-openapi/test/integration/testdata/enumtype.FruitApple)
+	// +default=ref(github.com/luxas/kube-openapi/test/integration/testdata/enumtype.FruitApple)
 	ExternalSymbolReference string `json:"externalSymbolReference,omitempty"`
-	// +default=ref(k8s.io/kube-openapi/test/integration/testdata/enumtype.FruitApple)
+	// +default=ref(github.com/luxas/kube-openapi/test/integration/testdata/enumtype.FruitApple)
 	PointerConversionSymbolReference *DefaultedItem `json:"pointerConversionSymbolReference,omitempty"`
 	DefaultedAliasSymbolReference    DefaultedItem  `json:"defaultedAliasSymbolReference,omitempty"`
 }

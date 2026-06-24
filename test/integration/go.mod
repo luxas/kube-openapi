@@ -1,15 +1,15 @@
-module k8s.io/kube-openapi/test/integration
+module github.com/luxas/kube-openapi/test/integration
 
 go 1.24.0
 
-replace k8s.io/kube-openapi => ../../
+replace github.com/luxas/kube-openapi => ../../
 
 require (
 	github.com/emicklei/go-restful/v3 v3.13.0
 	github.com/getkin/kin-openapi v0.103.0
 	github.com/onsi/ginkgo/v2 v2.19.0
 	github.com/onsi/gomega v1.33.1
-	k8s.io/kube-openapi v0.0.0
+	github.com/luxas/kube-openapi v0.0.0
 	k8s.io/utils v0.0.0-20260210185600-b8788abfbbc2
 )
 

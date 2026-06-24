@@ -20,10 +20,10 @@ import (
 	"fmt"
 	"testing"
 
-	"k8s.io/kube-openapi/pkg/util"
-	"k8s.io/kube-openapi/pkg/validation/spec"
-	generated "k8s.io/kube-openapi/test/integration/pkg/generated/namedmodels"
-	"k8s.io/kube-openapi/test/integration/testdata/namedmodels"
+	"github.com/luxas/kube-openapi/pkg/util"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
+	generated "github.com/luxas/kube-openapi/test/integration/pkg/generated/namedmodels"
+	"github.com/luxas/kube-openapi/test/integration/testdata/namedmodels"
 )
 
 func TestCanonicalTypeNames(t *testing.T) {

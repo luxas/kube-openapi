@@ -22,12 +22,12 @@ import (
 	"reflect"
 	"testing"
 
-	builderv2 "k8s.io/kube-openapi/pkg/builder"
-	builderv3 "k8s.io/kube-openapi/pkg/builder3"
-	"k8s.io/kube-openapi/pkg/openapiconv"
-	"k8s.io/kube-openapi/pkg/validation/spec"
-	"k8s.io/kube-openapi/test/integration/pkg/generated"
-	"k8s.io/kube-openapi/test/integration/testutil"
+	builderv2 "github.com/luxas/kube-openapi/pkg/builder"
+	builderv3 "github.com/luxas/kube-openapi/pkg/builder3"
+	"github.com/luxas/kube-openapi/pkg/openapiconv"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/test/integration/pkg/generated"
+	"github.com/luxas/kube-openapi/test/integration/testutil"
 )
 
 func TestConvertGolden(t *testing.T) {

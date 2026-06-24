@@ -19,8 +19,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json"
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/jsontext"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/jsontext"
 )
 
 // If a type implements [encoding.TextMarshaler] and/or [encoding.TextUnmarshaler],

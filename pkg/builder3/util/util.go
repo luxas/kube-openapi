@@ -19,8 +19,8 @@ package util
 import (
 	"reflect"
 
-	"k8s.io/kube-openapi/pkg/schemamutation"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/schemamutation"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 // wrapRefs wraps OpenAPI V3 Schema refs that contain sibling elements.

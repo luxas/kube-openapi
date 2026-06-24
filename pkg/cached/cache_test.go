@@ -28,7 +28,7 @@ import (
 	"testing"
 	"time"
 
-	"k8s.io/kube-openapi/pkg/cached"
+	"github.com/luxas/kube-openapi/pkg/cached"
 )
 
 func TestDataFunc(t *testing.T) {

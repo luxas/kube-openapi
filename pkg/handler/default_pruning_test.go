@@ -21,9 +21,9 @@ import (
 	"reflect"
 	"testing"
 
-	"k8s.io/kube-openapi/pkg/handler"
+	"github.com/luxas/kube-openapi/pkg/handler"
 
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 func TestDefaultPruning(t *testing.T) {

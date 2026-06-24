@@ -19,9 +19,9 @@ package generators
 import (
 	"testing"
 
+	"github.com/luxas/kube-openapi/cmd/openapi-gen/args"
 	"k8s.io/gengo/v2/generator"
 	"k8s.io/gengo/v2/types"
-	"k8s.io/kube-openapi/cmd/openapi-gen/args"
 )
 
 func TestIsReadOnlyPkg(t *testing.T) {

@@ -24,8 +24,8 @@ import (
 	"github.com/google/go-cmp/cmp"
 	yaml "go.yaml.in/yaml/v2"
 
-	"k8s.io/kube-openapi/pkg/util/proto"
-	prototesting "k8s.io/kube-openapi/pkg/util/proto/testing"
+	"github.com/luxas/kube-openapi/pkg/util/proto"
+	prototesting "github.com/luxas/kube-openapi/pkg/util/proto/testing"
 )
 
 func TestToSchema(t *testing.T) {

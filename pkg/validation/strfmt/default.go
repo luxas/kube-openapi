@@ -23,7 +23,7 @@ import (
 
 	netutils "k8s.io/utils/net"
 
-	"k8s.io/kube-openapi/pkg/internal/third_party/govalidator"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/govalidator"
 )
 
 const (

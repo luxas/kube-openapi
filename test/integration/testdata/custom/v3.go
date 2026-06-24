@@ -17,8 +17,8 @@ limitations under the License.
 package custom
 
 import (
-	"k8s.io/kube-openapi/pkg/common"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/common"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 // +k8s:openapi-gen=true

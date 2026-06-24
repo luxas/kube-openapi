@@ -22,16 +22,16 @@ limitations under the License.
 package namedmodels
 
 import (
-	common "k8s.io/kube-openapi/pkg/common"
-	spec "k8s.io/kube-openapi/pkg/validation/spec"
-	testdatanamedmodels "k8s.io/kube-openapi/test/integration/testdata/namedmodels"
+	common "github.com/luxas/kube-openapi/pkg/common"
+	spec "github.com/luxas/kube-openapi/pkg/validation/spec"
+	testdatanamedmodels "github.com/luxas/kube-openapi/test/integration/testdata/namedmodels"
 )
 
 func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenAPIDefinition {
 	return map[string]common.OpenAPIDefinition{
-		testdatanamedmodels.AtomicStruct{}.OpenAPIModelName():                       schema_test_integration_testdata_namedmodels_AtomicStruct(ref),
-		"k8s.io/kube-openapi/test/integration/testdata/namedmodels.ContainedStruct": schema_test_integration_testdata_namedmodels_ContainedStruct(ref),
-		testdatanamedmodels.Struct{}.OpenAPIModelName():                             schema_test_integration_testdata_namedmodels_Struct(ref),
+		testdatanamedmodels.AtomicStruct{}.OpenAPIModelName():                                 schema_test_integration_testdata_namedmodels_AtomicStruct(ref),
+		"github.com/luxas/kube-openapi/test/integration/testdata/namedmodels.ContainedStruct": schema_test_integration_testdata_namedmodels_ContainedStruct(ref),
+		testdatanamedmodels.Struct{}.OpenAPIModelName():                                       schema_test_integration_testdata_namedmodels_Struct(ref),
 	}
 }
 
@@ -76,7 +76,7 @@ func schema_test_integration_testdata_namedmodels_Struct(ref common.ReferenceCal
 						SchemaProps: spec.SchemaProps{
 							Description: "The generator should see the +k8s:openapi-model-package and assume that a OpenAPIModelName is (or will be) generated.",
 							Default:     map[string]interface{}{},
-							Ref:         ref("k8s.io/kube-openapi/test/integration/testdata/namedmodels.ContainedStruct"),
+							Ref:         ref("github.com/luxas/kube-openapi/test/integration/testdata/namedmodels.ContainedStruct"),
 						},
 					},
 					"OtherField": {
@@ -91,6 +91,6 @@ func schema_test_integration_testdata_namedmodels_Struct(ref common.ReferenceCal
 			},
 		},
 		Dependencies: []string{
-			"k8s.io/kube-openapi/test/integration/testdata/namedmodels.ContainedStruct"},
+			"github.com/luxas/kube-openapi/test/integration/testdata/namedmodels.ContainedStruct"},
 	}
 }

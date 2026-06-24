@@ -11,8 +11,8 @@ import (
 	"reflect"
 	"testing"
 
-	"k8s.io/kube-openapi/pkg/cached"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/cached"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 var returnedSwagger = []byte(`{

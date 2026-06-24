@@ -47,8 +47,8 @@ func TestGetCanonicalTypeName(t *testing.T) {
 		input    interface{}
 		expected string
 	}{
-		{TestType{}, "k8s.io/kube-openapi/pkg/util.TestType"},
-		{&TestType{}, "k8s.io/kube-openapi/pkg/util.TestType"},
+		{TestType{}, "github.com/luxas/kube-openapi/pkg/util.TestType"},
+		{&TestType{}, "github.com/luxas/kube-openapi/pkg/util.TestType"},
 	}
 	for _, test := range tests {
 		if got := GetCanonicalTypeName(test.input); got != test.expected {

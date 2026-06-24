@@ -12,7 +12,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonwire"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonwire"
 )
 
 // ErrDuplicateName indicates that a JSON token could not be

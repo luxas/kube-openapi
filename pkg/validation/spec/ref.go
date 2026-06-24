@@ -16,9 +16,10 @@ package spec
 
 import (
 	"encoding/json"
+
 	"github.com/go-openapi/jsonreference"
 
-	"k8s.io/kube-openapi/pkg/internal"
+	"github.com/luxas/kube-openapi/pkg/internal"
 )
 
 // Refable is a struct for things that accept a $ref property

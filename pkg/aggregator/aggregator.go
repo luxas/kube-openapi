@@ -22,9 +22,9 @@ import (
 	"sort"
 	"strings"
 
-	"k8s.io/kube-openapi/pkg/schemamutation"
-	"k8s.io/kube-openapi/pkg/util"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/schemamutation"
+	"github.com/luxas/kube-openapi/pkg/util"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 const gvkKey = "x-kubernetes-group-version-kind"

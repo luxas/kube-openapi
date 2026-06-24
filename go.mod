@@ -1,4 +1,4 @@
-module k8s.io/kube-openapi
+module github.com/luxas/kube-openapi
 
 go 1.24.0
 

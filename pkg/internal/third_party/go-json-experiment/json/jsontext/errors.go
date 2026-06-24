@@ -9,7 +9,7 @@ import (
 	"io"
 	"strconv"
 
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonwire"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonwire"
 )
 
 const errorPrefix = "jsontext: "

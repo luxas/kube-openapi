@@ -22,10 +22,10 @@ import (
 	"strings"
 
 	"github.com/go-openapi/swag"
-	"k8s.io/kube-openapi/pkg/internal"
-	jsonv2 "k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json"
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/jsontext"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/internal"
+	jsonv2 "github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/jsontext"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 // Paths describes the available paths and operations for the API, more at https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.0.md#pathsObject

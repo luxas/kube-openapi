@@ -15,8 +15,8 @@
 package validate
 
 import (
-	"k8s.io/kube-openapi/pkg/validation/spec"
-	"k8s.io/kube-openapi/pkg/validation/strfmt"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/validation/strfmt"
 )
 
 // SchemaValidatorOptions defines optional rules for schema validation

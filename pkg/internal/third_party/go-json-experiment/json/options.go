@@ -7,9 +7,9 @@ package json
 import (
 	"fmt"
 
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal"
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonflags"
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonopts"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonflags"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonopts"
 )
 
 // Options configure [Marshal], [MarshalWrite], [MarshalEncode],

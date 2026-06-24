@@ -26,9 +26,9 @@ import (
 	"strings"
 	"sync"
 
+	openapi "github.com/luxas/kube-openapi/pkg/common"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 	"k8s.io/gengo/v2/types"
-	openapi "k8s.io/kube-openapi/pkg/common"
-	"k8s.io/kube-openapi/pkg/validation/spec"
 )
 
 type CELTag struct {

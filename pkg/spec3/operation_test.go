@@ -20,10 +20,10 @@ import (
 	"encoding/json"
 	"testing"
 
+	"github.com/luxas/kube-openapi/pkg/spec3"
+	"github.com/luxas/kube-openapi/pkg/util/jsontesting"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 	"github.com/stretchr/testify/require"
-	"k8s.io/kube-openapi/pkg/spec3"
-	"k8s.io/kube-openapi/pkg/util/jsontesting"
-	"k8s.io/kube-openapi/pkg/validation/spec"
 )
 
 func TestOperationRoundTrip(t *testing.T) {

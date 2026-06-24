@@ -24,8 +24,8 @@ import (
 	openapi_v2 "github.com/google/gnostic-models/openapiv2"
 	yaml "go.yaml.in/yaml/v2"
 
-	"k8s.io/kube-openapi/pkg/schemaconv"
-	"k8s.io/kube-openapi/pkg/util/proto"
+	"github.com/luxas/kube-openapi/pkg/schemaconv"
+	"github.com/luxas/kube-openapi/pkg/util/proto"
 )
 
 func main() {

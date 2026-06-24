@@ -17,7 +17,7 @@
 package integration
 
 // This file, which is not built (because of the build constraint), is just
-// there to import "k8s.io/kube-openapi/cmd/openapi-gen", so that
+// there to import "github.com/luxas/kube-openapi/cmd/openapi-gen", so that
 // "go mod tidy" will not remove the openapi-gen's dependencies.
 // openapi-gen is indeed built as part of the integration tests.
-import _ "k8s.io/kube-openapi/cmd/openapi-gen"
+import _ "github.com/luxas/kube-openapi/cmd/openapi-gen"

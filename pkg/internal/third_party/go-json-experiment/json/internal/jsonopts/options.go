@@ -5,8 +5,8 @@
 package jsonopts
 
 import (
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal"
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonflags"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsonflags"
 )
 
 // Options is the common options type shared across json packages.

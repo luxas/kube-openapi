@@ -39,7 +39,7 @@ rm -rf internal/jsontest/testdata
 # Only used to decompress the testdata fixtures removed above.
 rm -rf internal/zstd
 # Update references to point to the fork
-find . -type f -name "*.go" -print0 | xargs -0 perl -pi -e "s#github.com/go-json-experiment/json#k8s.io/kube-openapi/${GO_JSON_EXPERIMENT_DIR}#g"
+find . -type f -name "*.go" -print0 | xargs -0 perl -pi -e "s#github.com/go-json-experiment/json#github.com/luxas/kube-openapi/${GO_JSON_EXPERIMENT_DIR}#g"
 
 # eliminate links to stdlib
 rm -fr v1

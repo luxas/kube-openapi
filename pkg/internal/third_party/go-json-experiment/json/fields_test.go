@@ -10,8 +10,8 @@ import (
 	"reflect"
 	"testing"
 
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsontest"
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/jsontext"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal/jsontest"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/jsontext"
 )
 
 type unexported struct{}

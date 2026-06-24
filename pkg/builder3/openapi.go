@@ -24,12 +24,12 @@ import (
 
 	restful "github.com/emicklei/go-restful/v3"
 
-	builderutil "k8s.io/kube-openapi/pkg/builder3/util"
-	"k8s.io/kube-openapi/pkg/common"
-	"k8s.io/kube-openapi/pkg/common/restfuladapter"
-	"k8s.io/kube-openapi/pkg/spec3"
-	"k8s.io/kube-openapi/pkg/util"
-	"k8s.io/kube-openapi/pkg/validation/spec"
+	builderutil "github.com/luxas/kube-openapi/pkg/builder3/util"
+	"github.com/luxas/kube-openapi/pkg/common"
+	"github.com/luxas/kube-openapi/pkg/common/restfuladapter"
+	"github.com/luxas/kube-openapi/pkg/spec3"
+	"github.com/luxas/kube-openapi/pkg/util"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
 )
 
 const (

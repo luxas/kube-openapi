@@ -18,8 +18,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/luxas/kube-openapi/pkg/validation/strfmt"
 	"github.com/stretchr/testify/assert"
-	"k8s.io/kube-openapi/pkg/validation/strfmt"
 )
 
 type expectedJSONType struct {

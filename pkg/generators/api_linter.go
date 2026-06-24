@@ -23,7 +23,7 @@ import (
 	"os"
 	"sort"
 
-	"k8s.io/kube-openapi/pkg/generators/rules"
+	"github.com/luxas/kube-openapi/pkg/generators/rules"
 
 	"k8s.io/gengo/v2/generator"
 	"k8s.io/gengo/v2/types"

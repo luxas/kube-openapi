@@ -15,7 +15,7 @@
 package strfmt
 
 import (
-	bsonprim "k8s.io/kube-openapi/pkg/validation/strfmt/bson"
+	bsonprim "github.com/luxas/kube-openapi/pkg/validation/strfmt/bson"
 )
 
 func init() {

@@ -19,9 +19,9 @@ import (
 	"strings"
 
 	"github.com/go-openapi/swag"
-	"k8s.io/kube-openapi/pkg/validation/errors"
-	"k8s.io/kube-openapi/pkg/validation/spec"
-	"k8s.io/kube-openapi/pkg/validation/strfmt"
+	"github.com/luxas/kube-openapi/pkg/validation/errors"
+	"github.com/luxas/kube-openapi/pkg/validation/spec"
+	"github.com/luxas/kube-openapi/pkg/validation/strfmt"
 )
 
 type typeValidator struct {

@@ -17,7 +17,7 @@ limitations under the License.
 package validation
 
 import (
-	"k8s.io/kube-openapi/pkg/util/proto"
+	"github.com/luxas/kube-openapi/pkg/util/proto"
 )
 
 func ValidateModel(obj interface{}, schema proto.Schema, name string) []error {

@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"strings"
 
-	"k8s.io/kube-openapi/pkg/validation/errors"
+	"github.com/luxas/kube-openapi/pkg/validation/errors"
 )
 
 // Result represents a validation result set, composed of

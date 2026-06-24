@@ -7,7 +7,7 @@ package jsontext
 import (
 	"io"
 
-	"k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal"
+	"github.com/luxas/kube-openapi/pkg/internal/third_party/go-json-experiment/json/internal"
 )
 
 // Internal is for internal use only.

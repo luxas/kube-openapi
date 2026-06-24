@@ -23,8 +23,8 @@ import (
 
 	openapi_v3 "github.com/google/gnostic-models/openapiv3"
 
-	"k8s.io/kube-openapi/pkg/util/proto"
-	prototesting "k8s.io/kube-openapi/pkg/util/proto/testing"
+	"github.com/luxas/kube-openapi/pkg/util/proto"
+	prototesting "github.com/luxas/kube-openapi/pkg/util/proto/testing"
 )
 
 var fakeSchema = prototesting.Fake{Path: filepath.Join("testdata", "swagger.json")}
