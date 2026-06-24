@@ -1,0 +1,995 @@
+[
+    {
+        "Tag": "k8s:alpha",
+        "StabilityLevel": "Beta",
+        "Args": [
+            {
+                "Name": "since",
+                "Description": "The Kubernetes version (e.g. `1.34`) at which this validation was added.",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": ""
+            }
+        ],
+        "Usage": "k8s:alpha(The Kubernetes version (e.g. `1.34`) at which this validation was added.)=<validation-tag>",
+        "Description": "Marks the given payload validation as a Alpha validation of the handwritten validation code. An optional Kubernetes version can be specified.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<validation-tag>",
+                "Docs": "The validation tag to evaluate as a Alpha validation."
+            }
+        ],
+        "PayloadsType": "tag",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:beta",
+        "StabilityLevel": "Beta",
+        "Args": [
+            {
+                "Name": "since",
+                "Description": "The Kubernetes version (e.g. `1.34`) at which this validation was added.",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": ""
+            }
+        ],
+        "Usage": "k8s:beta(The Kubernetes version (e.g. `1.34`) at which this validation was added.)=<validation-tag>",
+        "Description": "Marks the given payload validation as a Beta validation of the handwritten validation code. An optional Kubernetes version can be specified.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<validation-tag>",
+                "Docs": "The validation tag to evaluate as a Beta validation."
+            }
+        ],
+        "PayloadsType": "tag",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:customUnique",
+        "StabilityLevel": "Beta",
+        "Usage": "k8s:customUnique",
+        "Description": "Indicates that uniqueness validation for this list is implemented via custom, handwritten validation. This disables generation of uniqueness validation for this list.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ]
+    },
+    {
+        "Tag": "k8s:discriminator",
+        "StabilityLevel": "Alpha",
+        "Args": [
+            {
+                "Name": "name",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "the name of the discriminator group, if more than one exists"
+            }
+        ],
+        "Usage": "k8s:discriminator(<string>)",
+        "Description": "Indicates that this field is a discriminator for state-based validation.",
+        "Docs": "",
+        "Scopes": [
+            "struct fields"
+        ]
+    },
+    {
+        "Tag": "k8s:eachKey",
+        "StabilityLevel": "Beta",
+        "Usage": "k8s:eachKey=<validation-tag>",
+        "Description": "Declares a validation for each value in a map or list.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<validation-tag>",
+                "Docs": "The tag to evaluate for each key."
+            }
+        ],
+        "PayloadsType": "tag",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:eachVal",
+        "StabilityLevel": "Alpha",
+        "Usage": "k8s:eachVal=<validation-tag>",
+        "Description": "Declares a validation for each value in a map or list.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<validation-tag>",
+                "Docs": "The tag to evaluate for each value."
+            }
+        ],
+        "PayloadsType": "tag",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:enum",
+        "StabilityLevel": "Stable",
+        "Usage": "k8s:enum",
+        "Description": "Indicates that a string type is an enum. All constant values of this type are considered values in the enum unless excluded using +k8s:enumExclude.",
+        "Docs": "",
+        "Scopes": [
+            "type definitions"
+        ]
+    },
+    {
+        "Tag": "k8s:enumExclude",
+        "StabilityLevel": "Alpha",
+        "Usage": "k8s:enumExclude",
+        "Description": "Indicates that an constant value is not part of an enum, even if the constant's type is tagged with k8s:enum.\nMay be conditionally excluded via +k8s:ifEnabled(Option)=+k8s:enumExclude or +k8s:ifDisabled(Option)=+k8s:enumExclude.\nIf multiple +k8s:ifEnabled/+k8s:ifDisabled tags are used, the value is excluded if any of the exclude conditions are met.",
+        "Docs": "",
+        "Scopes": [
+            "constant values"
+        ]
+    },
+    {
+        "Tag": "k8s:forbidden",
+        "StabilityLevel": "Beta",
+        "Usage": "k8s:forbidden",
+        "Description": "Indicates that a field may not be specified.",
+        "Docs": "",
+        "Scopes": [
+            "struct fields"
+        ]
+    },
+    {
+        "Tag": "k8s:format",
+        "StabilityLevel": "Stable",
+        "Usage": "k8s:format=<payload>",
+        "Description": "Indicates that a string field has a particular format.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "k8s-extended-resource-name",
+                "Docs": "This field holds a Kubernetes extended resource name. This is a domain-prefixed name that must not have a `kubernetes.io` or `requests.` prefix. When `requests.` is prepended, the result must be a valid label key, as used by quota."
+            },
+            {
+                "Description": "k8s-ip",
+                "Docs": "This field holds an IPv4 or IPv6 address value. IPv4 octets may have leading zeros."
+            },
+            {
+                "Description": "k8s-label-key",
+                "Docs": "This field holds a Kubernetes label key."
+            },
+            {
+                "Description": "k8s-label-value",
+                "Docs": "This field holds a Kubernetes label value."
+            },
+            {
+                "Description": "k8s-long-name",
+                "Docs": "This field holds a Kubernetes \"long name\", aka a \"DNS subdomain\" value."
+            },
+            {
+                "Description": "k8s-long-name-caseless",
+                "Docs": "Deprecated: This field holds a case-insensitive Kubernetes \"long name\", aka a \"DNS subdomain\" value."
+            },
+            {
+                "Description": "k8s-path-segment-name",
+                "Docs": "This field holds a Kubernetes \"path segment name\" value."
+            },
+            {
+                "Description": "k8s-resource-fully-qualified-name",
+                "Docs": "This field holds a Kubernetes resource \"fully qualified name\" value. A fully qualified name must not be empty and must be composed of a prefix and a name, separated by a slash (e.g., \"prefix/name\"). The prefix must be a DNS subdomain, and the name part must be a C identifier with no more than 32 characters."
+            },
+            {
+                "Description": "k8s-resource-pool-name",
+                "Docs": "This field holds value with one or more Kubernetes \"long name\" parts separated by `/` and no longer than 253 characters."
+            },
+            {
+                "Description": "k8s-short-name",
+                "Docs": "This field holds a Kubernetes \"short name\", aka a \"DNS label\" value."
+            },
+            {
+                "Description": "k8s-uuid",
+                "Docs": "This field holds a Kubernetes UUID, which conforms to RFC 4122."
+            }
+        ],
+        "PayloadsType": "string",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:ifDisabled",
+        "StabilityLevel": "Beta",
+        "Args": [
+            {
+                "Name": "",
+                "Description": "<option>",
+                "Type": "string",
+                "Required": true,
+                "Default": "",
+                "Docs": ""
+            }
+        ],
+        "Usage": "k8s:ifDisabled(<option>)=<validation-tag>",
+        "Description": "Declares a validation that only applies when an option is disabled.",
+        "Docs": "",
+        "Scopes": [
+            "constant values",
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<validation-tag>",
+                "Docs": "This validation tag will be evaluated only if the validation option is disabled."
+            }
+        ],
+        "PayloadsType": "tag",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:ifEnabled",
+        "StabilityLevel": "Beta",
+        "Args": [
+            {
+                "Name": "",
+                "Description": "<option>",
+                "Type": "string",
+                "Required": true,
+                "Default": "",
+                "Docs": ""
+            }
+        ],
+        "Usage": "k8s:ifEnabled(<option>)=<validation-tag>",
+        "Description": "Declares a validation that only applies when an option is enabled.",
+        "Docs": "",
+        "Scopes": [
+            "constant values",
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<validation-tag>",
+                "Docs": "This validation tag will be evaluated only if the validation option is enabled."
+            }
+        ],
+        "PayloadsType": "tag",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:immutable",
+        "StabilityLevel": "Beta",
+        "Usage": "k8s:immutable",
+        "Description": "Indicates that a field may not be updated.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ]
+    },
+    {
+        "Tag": "k8s:item",
+        "StabilityLevel": "Stable",
+        "Usage": "+k8s:item(stringKey: \"value\", intKey: 42, boolKey: true)=<validation-tag>",
+        "Description": "Declares a validation for an item of a slice declared as a +k8s:listType=map. The item to match is declared by providing field-value pair arguments. All key fields must be specified.",
+        "Docs": "Arguments must be named with the JSON names of the list-map key fields. Values can be strings, integers, or booleans. For example: +k8s:item(name: \"myname\", priority: 10, enabled: true)=<chained-validation-tag>",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<validation-tag>",
+                "Docs": "The tag to evaluate for the matching list item."
+            }
+        ],
+        "PayloadsType": "tag",
+        "PayloadsRequired": true,
+        "AcceptsUnknownArgs": true
+    },
+    {
+        "Tag": "k8s:listMapKey",
+        "StabilityLevel": "Stable",
+        "Usage": "k8s:listMapKey=<field-json-name>",
+        "Description": "Declares a named sub-field of a list's value-type to be part of the list-map key.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<field-json-name>",
+                "Docs": "The name of the field."
+            }
+        ],
+        "PayloadsType": "string",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:listType",
+        "StabilityLevel": "Stable",
+        "Usage": "k8s:listType=<type>",
+        "Description": "Declares a list field's semantic type and ownership behavior. atomic: single ownership, set: shared ownership with uniqueness, map: shared ownership with key-based uniqueness.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<type>",
+                "Docs": "atomic | map | set"
+            }
+        ],
+        "PayloadsType": "string",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:maxBytes",
+        "StabilityLevel": "Beta",
+        "Usage": "k8s:maxBytes=<non-negative integer>",
+        "Description": "Indicates that a string field has a limit on its length in bytes.\n\t\tThis could only allow as few as N/4 multi-byte characters.\n\t\tIf you want to limit length of characters specifically, use maxLength.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<non-negative integer>",
+                "Docs": "This field must be no more than X bytes long."
+            }
+        ],
+        "PayloadsType": "int",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:maxItems",
+        "StabilityLevel": "Stable",
+        "Usage": "k8s:maxItems=<non-negative integer>",
+        "Description": "Indicates that a list has a limit on its size.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<non-negative integer>",
+                "Docs": "This list must be no more than X items long."
+            }
+        ],
+        "PayloadsType": "int",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:maxLength",
+        "StabilityLevel": "Beta",
+        "Usage": "k8s:maxLength=<non-negative integer>",
+        "Description": "Indicates that a string field has a limit on its length in characters.\n\t\tThis could allow up to 4*N bytes if multi-byte characters are used.\n\t\tIf you want to limit length of bytes specifically, use maxBytes.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<non-negative integer>",
+                "Docs": "This field must be no more than X characters long."
+            }
+        ],
+        "PayloadsType": "int",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:maximum",
+        "StabilityLevel": "Beta",
+        "Usage": "k8s:maximum=<integer>",
+        "Description": "Indicates that a numeric field has a maximum value.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<integer>",
+                "Docs": "This field must be less than or equal to X."
+            }
+        ],
+        "PayloadsType": "int",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:member",
+        "StabilityLevel": "Alpha",
+        "Args": [
+            {
+                "Name": "",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "the value of the discriminator for which this validation applies"
+            },
+            {
+                "Name": "discriminator",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "the name of the discriminator group"
+            },
+            {
+                "Name": "value",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "the value of the discriminator for which this validation applies"
+            }
+        ],
+        "Usage": "k8s:member(<string>, <string>, <string>)",
+        "Description": "Indicates that this field's validation depends on a discriminator.",
+        "Docs": "",
+        "Scopes": [
+            "struct fields"
+        ],
+        "PayloadsType": "tag",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:minItems",
+        "StabilityLevel": "Beta",
+        "Usage": "k8s:minItems=<non-negative integer>",
+        "Description": "Indicates that a list has a minimum size.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<non-negative integer>",
+                "Docs": "This list must be at least X items long."
+            }
+        ],
+        "PayloadsType": "int",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:minLength",
+        "StabilityLevel": "Alpha",
+        "Usage": "k8s:minLength=<integer>",
+        "Description": "Indicates that a string field has a minimum length for its value in characters.\n\t\tThis means that the minimum size in bytes is a range from X to 4X if multi-byte characters are allowed.\n\t\t",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<integer>",
+                "Docs": "This field must be at least X characters long."
+            }
+        ],
+        "PayloadsType": "int",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:minimum",
+        "StabilityLevel": "Stable",
+        "Usage": "k8s:minimum=<integer>",
+        "Description": "Indicates that a numeric field has a minimum value.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<integer>",
+                "Docs": "This field must be greater than or equal to X."
+            }
+        ],
+        "PayloadsType": "int",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:neq",
+        "StabilityLevel": "Alpha",
+        "Usage": "k8s:neq=<value>",
+        "Description": "Verifies the field's value is not equal to a specific disallowed value. Supports string, integer, and boolean types.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<value>",
+                "Docs": "The disallowed value. The parser will infer the type (string, int, bool)."
+            }
+        ],
+        "PayloadsType": "raw",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:opaqueType",
+        "StabilityLevel": "Alpha",
+        "Usage": "k8s:opaqueType",
+        "Description": "Indicates that any validations declared on the referenced type will be ignored. If a referenced type's package is not included in the generator's current flags, this tag must be set, or code generation will fail (preventing silent mistakes). If the validations should not be ignored, add the type's package to the generator using the --readonly-pkg flag.",
+        "Docs": "",
+        "Scopes": [
+            "struct fields"
+        ]
+    },
+    {
+        "Tag": "k8s:optional",
+        "StabilityLevel": "Stable",
+        "Usage": "k8s:optional",
+        "Description": "Indicates that a field is optional to clients.",
+        "Docs": "",
+        "Scopes": [
+            "struct fields"
+        ]
+    },
+    {
+        "Tag": "k8s:required",
+        "StabilityLevel": "Stable",
+        "Usage": "k8s:required",
+        "Description": "Indicates that a field must be specified by clients.",
+        "Docs": "",
+        "Scopes": [
+            "struct fields"
+        ]
+    },
+    {
+        "Tag": "k8s:subfield",
+        "StabilityLevel": "Stable",
+        "Args": [
+            {
+                "Name": "",
+                "Description": "<field-json-name>",
+                "Type": "string",
+                "Required": true,
+                "Default": "",
+                "Docs": ""
+            }
+        ],
+        "Usage": "k8s:subfield(<field-json-name>)=<validation-tag>",
+        "Description": "Declares a validation for a subfield of a struct.",
+        "Docs": "The named subfield must be a direct field of the struct, or of an embedded struct.",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<validation-tag>",
+                "Docs": "The tag to evaluate for the subfield."
+            }
+        ],
+        "PayloadsType": "tag",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:unionDiscriminator",
+        "StabilityLevel": "Beta",
+        "Args": [
+            {
+                "Name": "union",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "the name of the union, if more than one exists"
+            }
+        ],
+        "Usage": "k8s:unionDiscriminator(<string>)",
+        "Description": "Indicates that this field is the discriminator for a union.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "struct fields"
+        ]
+    },
+    {
+        "Tag": "k8s:unionMember",
+        "StabilityLevel": "Stable",
+        "Args": [
+            {
+                "Name": "union",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "the name of the union, if more than one exists"
+            },
+            {
+                "Name": "memberName",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "the field's name",
+                "Docs": "the discriminator value for this member"
+            }
+        ],
+        "Usage": "k8s:unionMember(<string>, <string>)",
+        "Description": "Indicates that this field is a member of a union.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "struct fields"
+        ]
+    },
+    {
+        "Tag": "k8s:unique",
+        "StabilityLevel": "Beta",
+        "Usage": "k8s:unique=<type>",
+        "Description": "Declares that a list field's elements are unique. This tag can be used with listType=atomic to add uniqueness constraints, or independently to specify uniqueness semantics.",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<type>",
+                "Docs": "map | set"
+            }
+        ],
+        "PayloadsType": "string",
+        "PayloadsRequired": true
+    },
+    {
+        "Tag": "k8s:update",
+        "StabilityLevel": "Beta",
+        "Usage": "k8s:update",
+        "Description": "Provides constraints on the allowed update operations of a field. Currently supports non-list and non-map fields only. Constraints: NoSet (prevents unset->set transitions), NoUnset (prevents set->unset transitions), NoModify (prevents value changes but allows set/unset transitions). Multiple constraints can be specified using multiple tags. For non-pointer structs, NoSet and NoUnset have no effect as these fields cannot be unset. Future support planned for lists/maps with NoAddItem and NoRemoveItem constraints. Examples: +k8s:update=NoModify +k8s:update=NoUnset for set-once fields; +k8s:update=NoSet for fields that must be set at creation or never.",
+        "Docs": "",
+        "Scopes": [
+            "struct fields"
+        ],
+        "PayloadsType": "string"
+    },
+    {
+        "Tag": "k8s:validateError",
+        "StabilityLevel": "Alpha",
+        "Usage": "k8s:validateError=<string>",
+        "Description": "Always fails code generation (useful for testing).",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<string>",
+                "Docs": "This string will be included in the error message."
+            }
+        ],
+        "PayloadsType": "string"
+    },
+    {
+        "Tag": "k8s:validateFalse",
+        "StabilityLevel": "Alpha",
+        "Args": [
+            {
+                "Name": "flags",
+                "Description": "<comma-separated-list-of-flag-string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "values: ShortCircuit, NonError"
+            },
+            {
+                "Name": "typeArg",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "The type arg in generated code (must be the value-type, not pointer)."
+            },
+            {
+                "Name": "cohort",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "An optional cohort name to group multiple validations."
+            }
+        ],
+        "Usage": "k8s:validateFalse(<comma-separated-list-of-flag-string>, <string>, <string>)=<payload>",
+        "Description": "Always fails validation (useful for testing).",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<none>",
+                "Docs": ""
+            },
+            {
+                "Description": "<string>",
+                "Docs": "The generated code will include this string."
+            }
+        ],
+        "PayloadsType": "string"
+    },
+    {
+        "Tag": "k8s:validateTrue",
+        "StabilityLevel": "Alpha",
+        "Args": [
+            {
+                "Name": "flags",
+                "Description": "<comma-separated-list-of-flag-string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "values: ShortCircuit, NonError"
+            },
+            {
+                "Name": "typeArg",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "The type arg in generated code (must be the value-type, not pointer)."
+            },
+            {
+                "Name": "cohort",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "An optional cohort name to group multiple validations."
+            }
+        ],
+        "Usage": "k8s:validateTrue(<comma-separated-list-of-flag-string>, <string>, <string>)=<payload>",
+        "Description": "Always passes validation (useful for testing).",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<none>",
+                "Docs": ""
+            },
+            {
+                "Description": "<string>",
+                "Docs": "The generated code will include this string."
+            }
+        ],
+        "PayloadsType": "string"
+    },
+    {
+        "Tag": "k8s:validateTrueAlpha",
+        "StabilityLevel": "Alpha",
+        "Args": [
+            {
+                "Name": "flags",
+                "Description": "<comma-separated-list-of-flag-string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "values: ShortCircuit, NonError"
+            },
+            {
+                "Name": "typeArg",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "The type arg in generated code (must be the value-type, not pointer)."
+            },
+            {
+                "Name": "cohort",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "An optional cohort name to group multiple validations."
+            }
+        ],
+        "Usage": "k8s:validateTrueAlpha(<comma-separated-list-of-flag-string>, <string>, <string>)=<payload>",
+        "Description": "Always passes validation (useful for testing).",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<none>",
+                "Docs": ""
+            },
+            {
+                "Description": "<string>",
+                "Docs": "The generated code will include this string."
+            }
+        ],
+        "PayloadsType": "string"
+    },
+    {
+        "Tag": "k8s:validateTrueBeta",
+        "StabilityLevel": "Beta",
+        "Args": [
+            {
+                "Name": "flags",
+                "Description": "<comma-separated-list-of-flag-string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "values: ShortCircuit, NonError"
+            },
+            {
+                "Name": "typeArg",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "The type arg in generated code (must be the value-type, not pointer)."
+            },
+            {
+                "Name": "cohort",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "An optional cohort name to group multiple validations."
+            }
+        ],
+        "Usage": "k8s:validateTrueBeta(<comma-separated-list-of-flag-string>, <string>, <string>)=<payload>",
+        "Description": "Always passes validation (useful for testing).",
+        "Docs": "",
+        "Scopes": [
+            "list values",
+            "map keys",
+            "map values",
+            "struct fields",
+            "type definitions"
+        ],
+        "Payloads": [
+            {
+                "Description": "<none>",
+                "Docs": ""
+            },
+            {
+                "Description": "<string>",
+                "Docs": "The generated code will include this string."
+            }
+        ],
+        "PayloadsType": "string"
+    },
+    {
+        "Tag": "k8s:zeroOrOneOfMember",
+        "StabilityLevel": "Stable",
+        "Args": [
+            {
+                "Name": "union",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "",
+                "Docs": "the name of the union, if more than one exists"
+            },
+            {
+                "Name": "memberName",
+                "Description": "<string>",
+                "Type": "string",
+                "Required": false,
+                "Default": "the field's name",
+                "Docs": "the custom member name for this member"
+            }
+        ],
+        "Usage": "k8s:zeroOrOneOfMember(<string>, <string>)",
+        "Description": "Indicates that this field is a member of a zero-or-one-of union.",
+        "Docs": "A zero-or-one-of union allows at most one member to be set. Unlike regular unions, having no members set is valid.",
+        "Warning": "This tag should only be used on sets of list items, and never on struct fields directly.",
+        "Scopes": [
+            "list values",
+            "struct fields"
+        ]
+    }
+]
+

@@ -83,9 +83,21 @@ func hasOpenAPITagValue(comments []string, value string) bool {
 }
 
 // isOptional returns error if the member has +optional and +required in
-// its comments. If +optional is present it returns true. If +required is present
-// it returns false. Otherwise, it returns true if `omitempty` JSON tag is present
+// its comments. The declarative validation markers +k8s:optional, +k8s:required
+// and +k8s:forbidden take precedence over the legacy +optional/+required tags
+// and the omitempty fallback. If none of those signals are present, the
+// omitempty JSON tag is used to infer optionality.
 func isOptional(m *types.Member) (bool, error) {
+	decl, err := ParseDeclarativeTags(m.Type, m.CommentLines)
+	if err != nil {
+		return false, err
+	}
+	if set, required, err := decl.RequiredOverride(); err != nil {
+		return false, err
+	} else if set {
+		return !required, nil
+	}
+
 	hasOptionalCommentTag := gengo.ExtractCommentTags(
 		"+", m.CommentLines)[tagOptional] != nil
 	hasRequiredCommentTag := gengo.ExtractCommentTags(
@@ -574,6 +586,13 @@ func (g openAPITypeWriter) generate(t *types.Type) error {
 		if err != nil {
 			return fmt.Errorf("failed parsing comment tags for %v: %w", t.String(), err)
 		}
+		// Declarative validation markers (e.g. +k8s:minimum=1) override the
+		// older +k8s:validation:* markers when present.
+		declTags, err := ParseDeclarativeTags(t, t.CommentLines)
+		if err != nil {
+			return fmt.Errorf("failed parsing declarative tags for %v: %w", t.String(), err)
+		}
+		declTags.ApplyTo(validationSchema)
 
 		hasV2Definition := hasOpenAPIDefinitionMethod(t)
 		hasV2DefinitionTypeAndFormat := hasOpenAPIDefinitionMethods(t)
@@ -735,6 +754,9 @@ func (g openAPITypeWriter) generate(t *types.Type) error {
 
 func (g openAPITypeWriter) generateStructExtensions(t *types.Type, otherExtensions map[string]interface{}) error {
 	extensions, errors := parseExtensions(t.CommentLines)
+	// Drop any legacy extension whose x-kubernetes-* name was already claimed
+	// by a declarative marker (so we don't emit duplicate map keys).
+	extensions = filterOverriddenExtensions(extensions, otherExtensions)
 	// Initially, we will only log struct extension errors.
 	if len(errors) > 0 {
 		for _, e := range errors {
@@ -755,6 +777,7 @@ func (g openAPITypeWriter) generateStructExtensions(t *types.Type, otherExtensio
 
 func (g openAPITypeWriter) generateMemberExtensions(m *types.Member, parent *types.Type, otherExtensions map[string]interface{}) error {
 	extensions, parseErrors := parseExtensions(m.CommentLines)
+	extensions = filterOverriddenExtensions(extensions, otherExtensions)
 	validationErrors := validateMemberExtensions(extensions, m)
 	errors := append(parseErrors, validationErrors...)
 	// Initially, we will only log member extension errors.
@@ -766,6 +789,24 @@ func (g openAPITypeWriter) generateMemberExtensions(m *types.Member, parent *typ
 	}
 	g.emitExtensions(extensions, nil, otherExtensions)
 	return nil
+}
+
+// filterOverriddenExtensions drops any legacy +listType/+listMapKey/etc
+// extension whose target x-kubernetes-* key has already been populated by a
+// declarative marker via declarativeTags.ApplyTo. Without this step, the
+// emitExtensions call would write a duplicate Go map key.
+func filterOverriddenExtensions(in []extension, claimed map[string]interface{}) []extension {
+	if len(claimed) == 0 {
+		return in
+	}
+	out := in[:0]
+	for _, e := range in {
+		if _, taken := claimed[e.xName]; taken {
+			continue
+		}
+		out = append(out, e)
+	}
+	return out
 }
 
 func (g openAPITypeWriter) emitExtensions(extensions []extension, unions []union, otherExtensions map[string]interface{}) {
@@ -1018,6 +1059,11 @@ func (g openAPITypeWriter) generateProperty(m *types.Member, parent *types.Type)
 	if err != nil {
 		return err
 	}
+	declTags, err := ParseDeclarativeTags(m.Type, m.CommentLines)
+	if err != nil {
+		return err
+	}
+	declTags.ApplyTo(validationSchema)
 	if err := g.validatePatchTags(m, parent); err != nil {
 		return err
 	}

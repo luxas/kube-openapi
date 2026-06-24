@@ -117,6 +117,10 @@ func parseEnums(c *generator.Context) enumMap {
 		for _, c := range p.Constants {
 			enumType := c.Underlying
 			if _, ok := enumTypes[enumType.Name]; ok {
+				// +k8s:enumExclude removes a constant from the generated enum.
+				if hasDeclarativeFlag(c.CommentLines, "enumExclude") {
+					continue
+				}
 				value := &enumValue{
 					Name:    c.Name.Name,
 					Value:   *c.ConstValue,
@@ -170,7 +174,11 @@ func isEnumType(stringType *types.Type, t *types.Type) bool {
 }
 
 func hasEnumTag(t *types.Type) bool {
-	return gengo.ExtractCommentTags("+", t.CommentLines)[tagEnumType] != nil
+	if gengo.ExtractCommentTags("+", t.CommentLines)[tagEnumType] != nil {
+		return true
+	}
+	// Declarative validation equivalent.
+	return hasDeclarativeFlag(t.CommentLines, "enum")
 }
 
 // whitespaceRegex is the regex for consecutive whitespaces.

@@ -19,6 +19,7 @@ package generators
 import (
 	"fmt"
 	"sort"
+	"strings"
 
 	"k8s.io/gengo/v2"
 	"k8s.io/gengo/v2/types"
@@ -27,6 +28,50 @@ import (
 const tagUnionMember = "union"
 const tagUnionDeprecated = "unionDeprecated"
 const tagUnionDiscriminator = "unionDiscriminator"
+
+// hasUnionDiscriminatorMarker reports whether the comments include either the
+// legacy +unionDiscriminator tag or the declarative +k8s:unionDiscriminator
+// marker.
+func hasUnionDiscriminatorMarker(comments []string) bool {
+	if gengo.ExtractCommentTags("+", comments)[tagUnionDiscriminator] != nil {
+		return true
+	}
+	return hasDeclarativeMarker(comments, "unionDiscriminator")
+}
+
+// hasUnionMemberMarker reports whether the comments include either the legacy
+// +unionDeprecated member tag or one of the declarative member-style markers
+// (+k8s:unionMember, +k8s:zeroOrOneOfMember).
+func hasUnionMemberMarker(comments []string) bool {
+	if gengo.ExtractCommentTags("+", comments)[tagUnionDeprecated] != nil {
+		return true
+	}
+	return hasDeclarativeMarker(comments, "unionMember") ||
+		hasDeclarativeMarker(comments, "zeroOrOneOfMember")
+}
+
+// hasDeclarativeMarker reports whether any comment line introduces the named
+// declarative marker, regardless of whether it carries arguments or a payload.
+func hasDeclarativeMarker(comments []string, name string) bool {
+	prefix := declarativeMarkerPrefix + name
+	for _, line := range comments {
+		line = strings.TrimSpace(line)
+		if line == prefix {
+			return true
+		}
+		if strings.HasPrefix(line, prefix) {
+			rest := line[len(prefix):]
+			if len(rest) == 0 {
+				return true
+			}
+			switch rest[0] {
+			case '(', '=':
+				return true
+			}
+		}
+	}
+	return false
+}
 
 type union struct {
 	discriminator         string
@@ -157,11 +202,11 @@ func parseUnionStruct(t *types.Type) (*union, []error) {
 			errors = append(errors, fmt.Errorf("union structures can't have embedded fields: %v.%v", t.Name, m.Name))
 			continue
 		}
-		if gengo.ExtractCommentTags("+", m.CommentLines)[tagUnionDeprecated] != nil {
+		if hasUnionMemberMarker(m.CommentLines) {
 			errors = append(errors, fmt.Errorf("union struct can't have unionDeprecated members: %v.%v", t.Name, m.Name))
 			continue
 		}
-		if gengo.ExtractCommentTags("+", m.CommentLines)[tagUnionDiscriminator] != nil {
+		if hasUnionDiscriminatorMarker(m.CommentLines) {
 			errors = append(errors, u.setDiscriminator(jsonName)...)
 		} else {
 			if optional, err := isOptional(&m); !optional || err != nil {
@@ -187,14 +232,14 @@ func parseUnionMembers(t *types.Type) (*union, []error) {
 		if shouldInlineMembers(&m) {
 			continue
 		}
-		if gengo.ExtractCommentTags("+", m.CommentLines)[tagUnionDiscriminator] != nil {
+		if hasUnionDiscriminatorMarker(m.CommentLines) {
 			errors = append(errors, u.setDiscriminator(jsonName)...)
 		}
 		if gengo.ExtractCommentTags("+", m.CommentLines)[tagUnionMember] != nil {
 			errors = append(errors, fmt.Errorf("union tag is not accepted on struct members: %v.%v", t.Name, m.Name))
 			continue
 		}
-		if gengo.ExtractCommentTags("+", m.CommentLines)[tagUnionDeprecated] != nil {
+		if hasUnionMemberMarker(m.CommentLines) {
 			if optional, err := isOptional(&m); !optional || err != nil {
 				errors = append(errors, fmt.Errorf("union members must be optional: %v.%v", t.Name, m.Name))
 			}

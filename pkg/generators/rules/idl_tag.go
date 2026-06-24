@@ -1,11 +1,17 @@
 package rules
 
 import (
+	"strings"
+
 	"k8s.io/gengo/v2"
 	"k8s.io/gengo/v2/types"
 )
 
 const ListTypeIDLTag = "listType"
+
+// declarativeListTypePrefix matches the declarative validation form,
+// e.g. "+k8s:listType=atomic".
+const declarativeListTypePrefix = "+k8s:listType"
 
 // ListTypeMissing implements APIRule interface.
 // A list type is required for inlined list.
@@ -25,7 +31,8 @@ func (l *ListTypeMissing) Validate(t *types.Type) ([]string, error) {
 	switch t.Kind {
 	case types.Struct:
 		for _, m := range t.Members {
-			hasListType := gengo.ExtractCommentTags("+", m.CommentLines)[ListTypeIDLTag] != nil
+			hasListType := gengo.ExtractCommentTags("+", m.CommentLines)[ListTypeIDLTag] != nil ||
+				hasDeclarativeListType(m.CommentLines)
 
 			if m.Name == "Items" && m.Type.Kind == types.Slice && hasNamedMember(t, "ListMeta") {
 				if hasListType {
@@ -43,6 +50,16 @@ func (l *ListTypeMissing) Validate(t *types.Type) ([]string, error) {
 	}
 
 	return fields, nil
+}
+
+func hasDeclarativeListType(comments []string) bool {
+	for _, line := range comments {
+		line = strings.TrimSpace(line)
+		if strings.HasPrefix(line, declarativeListTypePrefix+"=") {
+			return true
+		}
+	}
+	return false
 }
 
 func hasNamedMember(t *types.Type, name string) bool {
